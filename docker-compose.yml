@@ -9,6 +9,8 @@ services:
       POSTGRES_DB: ${DB_NAME:-trip_sync}
       POSTGRES_USER: ${DB_USERNAME:?DB_USERNAME is required}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      TZ: Asia/Kolkata
+      PGTZ: Asia/Kolkata
 
     ports:
       - "5432:5432"
