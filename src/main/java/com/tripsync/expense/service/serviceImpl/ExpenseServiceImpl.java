@@ -1,5 +1,7 @@
 package com.tripsync.expense.service.serviceImpl;
 
+import com.tripsync.exceptions.BusinessException;
+import com.tripsync.exceptions.UserNotFoundException;
 import com.tripsync.expense.dto.ExpenseRequest;
 import com.tripsync.expense.dto.ExpenseSplitRequest;
 import com.tripsync.expense.entity.Expense;
@@ -14,6 +16,7 @@ import com.tripsync.user.entity.User;
 import com.tripsync.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -34,11 +37,14 @@ public class ExpenseServiceImpl implements ExpenseService {
     @Override
     public Expense createExpense(Long tripId, Long paidByUserId, ExpenseRequest request){
 
-        Trip trip = tripRepository.findById(tripId).orElseThrow(()-> new IllegalArgumentException("Trip not found"));
-
+        Trip trip = tripRepository.findById(tripId)
+                .orElseThrow(()-> new BusinessException(
+                       String.format("Trip is not found with trip Id : %d",tripId),
+                       HttpStatus.NOT_FOUND
+                ));
         if(!tripMemberRepository.existsByTripIdAndUserId(tripId,paidByUserId))
         {
-            throw  new IllegalArgumentException("Payment User is not a trip member");
+            throw  new BusinessException("Payment User is not a trip member" , HttpStatus.BAD_REQUEST);
         }
 
         BigDecimal splitTotal = BigDecimal.ZERO;
@@ -48,26 +54,26 @@ public class ExpenseServiceImpl implements ExpenseService {
         {
             if(splitRequest.shareAmount().signum() < 0)
             {
-                throw  new IllegalArgumentException("Split amount can't be negative");
+                throw  new BusinessException("Split amount can't be negative" , HttpStatus.BAD_REQUEST);
             }
             if(!userIds.add(splitRequest.userId()))
             {
-                throw  new IllegalArgumentException("Duplicate user in expense splits");
+                throw  new BusinessException("Duplicate user in expense splits" , HttpStatus.CONFLICT);
             }
             if(!tripMemberRepository.existsByTripIdAndUserId(tripId,splitRequest.userId()))
             {
-                throw  new IllegalArgumentException("Split user is not a trip member");
+                throw  new BusinessException("Split user is not a trip member", HttpStatus.BAD_REQUEST);
             }
             splitTotal = splitTotal.add(splitRequest.shareAmount());
         }
 
         if(splitTotal.compareTo(request.amount()) != 0)
         {
-            throw  new IllegalArgumentException("Split total amount must equal to  expense amount");
+            throw  new BusinessException("Split total amount must equal to  expense amount" , HttpStatus.BAD_REQUEST);
         }
 
         User paidUser = userRepository.findById(paidByUserId).
-                orElseThrow(()-> new IllegalArgumentException("User not found"));
+                orElseThrow(()-> new UserNotFoundException(String.format("User not found with user Id : %d",paidByUserId)));
 
         Expense expense = Expense.builder()
                 .trip(trip)
@@ -84,7 +90,7 @@ public class ExpenseServiceImpl implements ExpenseService {
         for(ExpenseSplitRequest splitRequest: request.splits())
         {
             User splitUser = userRepository.findById(splitRequest.userId())
-                    .orElseThrow(()-> new IllegalArgumentException("User not found"));
+                    .orElseThrow(()-> new UserNotFoundException(String.format("User not found with user Id : %d",splitRequest.userId())));
 
             ExpenseSplit expenseSplit = ExpenseSplit.builder()
                     .expense(savedExpense)
@@ -98,4 +104,3 @@ public class ExpenseServiceImpl implements ExpenseService {
     }
 }
 
-//todo apply custom exception handling

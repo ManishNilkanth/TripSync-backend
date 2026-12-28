@@ -20,8 +20,17 @@ spring:
     locations:
       - db.migration
 
+
+application:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET}
+      expiration: ${JWT_EXPIRATION}
+
 #for logging
 logging:
   level:
     root: INFO
     com.document.docReader: DEBUG
+
+
