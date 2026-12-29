@@ -1,11 +1,10 @@
-package com.tripsync.expense.service.serviceImpl;
+package com.tripsync.settlement.service;
 
 import com.tripsync.exceptions.BusinessException;
 import com.tripsync.exceptions.UserNotFoundException;
 import com.tripsync.settlement.dto.SettlementRequest;
 import com.tripsync.settlement.entity.Settlement;
-import com.tripsync.expense.repository.SettlementRepository;
-import com.tripsync.expense.service.SettlementService;
+import com.tripsync.settlement.repository.SettlementRepository;
 import com.tripsync.trip.entity.Trip;
 import com.tripsync.trip.repository.TripMemberRepository;
 import com.tripsync.trip.repository.TripRepository;

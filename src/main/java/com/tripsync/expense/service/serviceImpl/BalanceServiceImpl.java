@@ -6,7 +6,7 @@ import com.tripsync.expense.entity.ExpenseSplit;
 import com.tripsync.settlement.entity.Settlement;
 import com.tripsync.expense.repository.ExpenseRepository;
 import com.tripsync.expense.repository.ExpenseSplitRepository;
-import com.tripsync.expense.repository.SettlementRepository;
+import com.tripsync.settlement.repository.SettlementRepository;
 import com.tripsync.expense.service.BalanceService;
 import com.tripsync.trip.entity.TripMember;
 import com.tripsync.trip.repository.TripMemberRepository;

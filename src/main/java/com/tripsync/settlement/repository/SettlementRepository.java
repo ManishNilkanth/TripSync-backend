@@ -1,4 +1,4 @@
-package com.tripsync.expense.repository;
+package com.tripsync.settlement.repository;
 
 import com.tripsync.settlement.entity.Settlement;
 import org.springframework.data.jpa.repository.JpaRepository;

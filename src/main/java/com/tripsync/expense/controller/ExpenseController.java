@@ -3,10 +3,9 @@ package com.tripsync.expense.controller;
 import com.tripsync.auth.security.SecurityUtils;
 import com.tripsync.expense.dto.ExpenseRequest;
 import com.tripsync.expense.dto.MemberBalanceResponse;
-import com.tripsync.settlement.dto.SettlementRequest;
 import com.tripsync.expense.service.BalanceService;
 import com.tripsync.expense.service.ExpenseService;
-import com.tripsync.expense.service.SettlementService;
+import com.tripsync.settlement.service.SettlementService;
 import com.tripsync.trip.repository.TripMemberRepository;
 import com.tripsync.user.repository.UserRepository;
 import jakarta.validation.Valid;
@@ -47,15 +46,6 @@ public class ExpenseController {
         }
 
         return ResponseEntity.ok(balanceService.getBalance(tripId));
-    }
-
-    @PostMapping("/settlements")
-    public ResponseEntity<Void> createSettlement(@PathVariable Long tripId, @RequestBody SettlementRequest request)
-    {
-        Long currentUserId = SecurityUtils.getCurrentUserId();
-
-        settlementService.createSettlement(tripId, currentUserId, request);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
 }
