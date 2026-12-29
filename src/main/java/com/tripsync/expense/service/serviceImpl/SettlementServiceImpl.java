@@ -1,10 +1,9 @@
 package com.tripsync.expense.service.serviceImpl;
 
-import ch.qos.logback.core.rolling.TriggeringPolicy;
 import com.tripsync.exceptions.BusinessException;
 import com.tripsync.exceptions.UserNotFoundException;
-import com.tripsync.expense.dto.SettlementRequest;
-import com.tripsync.expense.entity.Settlement;
+import com.tripsync.settlement.dto.SettlementRequest;
+import com.tripsync.settlement.entity.Settlement;
 import com.tripsync.expense.repository.SettlementRepository;
 import com.tripsync.expense.service.SettlementService;
 import com.tripsync.trip.entity.Trip;

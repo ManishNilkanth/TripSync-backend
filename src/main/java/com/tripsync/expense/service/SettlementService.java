@@ -1,7 +1,7 @@
 package com.tripsync.expense.service;
 
-import com.tripsync.expense.dto.SettlementRequest;
-import com.tripsync.expense.entity.Settlement;
+import com.tripsync.settlement.dto.SettlementRequest;
+import com.tripsync.settlement.entity.Settlement;
 
 public interface SettlementService {
 

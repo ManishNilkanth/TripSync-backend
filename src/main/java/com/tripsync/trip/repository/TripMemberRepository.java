@@ -12,6 +12,6 @@ public interface TripMemberRepository extends JpaRepository<TripMember , Long> {
 
     List<TripMember> findByTripId(Long id);
     List<TripMember> findByUserId(Long id);
-    Optional<List<TripMember>> findByTripIdAndUserId(Long tripId, Long userId);
+    Optional<TripMember> findByTripIdAndUserId(Long tripId, Long userId);
     boolean existsByTripIdAndUserId(Long tripId , Long userId);
 }

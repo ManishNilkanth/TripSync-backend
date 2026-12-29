@@ -3,7 +3,7 @@ package com.tripsync.expense.service.serviceImpl;
 import com.tripsync.expense.dto.MemberBalanceResponse;
 import com.tripsync.expense.entity.Expense;
 import com.tripsync.expense.entity.ExpenseSplit;
-import com.tripsync.expense.entity.Settlement;
+import com.tripsync.settlement.entity.Settlement;
 import com.tripsync.expense.repository.ExpenseRepository;
 import com.tripsync.expense.repository.ExpenseSplitRepository;
 import com.tripsync.expense.repository.SettlementRepository;

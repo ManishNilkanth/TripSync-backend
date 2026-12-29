@@ -1,4 +1,4 @@
-package com.tripsync.expense.dto;
+package com.tripsync.settlement.dto;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;

@@ -1,6 +1,6 @@
 package com.tripsync.expense.repository;
 
-import com.tripsync.expense.entity.Settlement;
+import com.tripsync.settlement.entity.Settlement;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
