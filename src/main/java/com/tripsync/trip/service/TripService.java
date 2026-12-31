@@ -1,5 +1,6 @@
 package com.tripsync.trip.service;
 
+import com.tripsync.common.response.ApiResponse;
 import com.tripsync.trip.dto.*;
 
 import java.util.List;
@@ -14,5 +15,5 @@ public interface TripService {
 
     TripResponse updateTrip(Long tripId, String authenticatedEmail, UpdateTripRequest request);
 
-    void deleteTrip(Long tripId,String authenticatedEmail);
+    ApiResponse deleteTrip(Long tripId, String authenticatedEmail);
 }

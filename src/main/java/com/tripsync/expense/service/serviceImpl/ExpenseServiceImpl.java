@@ -3,6 +3,7 @@ package com.tripsync.expense.service.serviceImpl;
 import com.tripsync.common.exceptions.BusinessException;
 import com.tripsync.common.exceptions.UserNotFoundException;
 import com.tripsync.expense.dto.ExpenseRequest;
+import com.tripsync.expense.dto.ExpenseResponse;
 import com.tripsync.expense.dto.ExpenseSplitRequest;
 import com.tripsync.expense.entity.Expense;
 import com.tripsync.expense.entity.ExpenseSplit;
@@ -35,7 +36,7 @@ public class ExpenseServiceImpl implements ExpenseService {
 
     @Transactional
     @Override
-    public Expense createExpense(Long tripId, Long paidByUserId, ExpenseRequest request){
+    public ExpenseResponse createExpense(Long tripId, Long paidByUserId, ExpenseRequest request){
 
         Trip trip = tripRepository.findById(tripId)
                 .orElseThrow(()-> new BusinessException(
@@ -100,7 +101,16 @@ public class ExpenseServiceImpl implements ExpenseService {
 
             expenseSplitRepository.save(expenseSplit);
         }
-        return savedExpense;
+        return new ExpenseResponse(
+                savedExpense.getId(),
+                savedExpense.getTrip().getId(),
+                savedExpense.getPaidBy().getId(),
+                savedExpense.getTitle(),
+                savedExpense.getDescription(),
+                savedExpense.getCategory(),
+                savedExpense.getAmount(),
+                savedExpense.getExpenseDate()
+        );
     }
 }
 

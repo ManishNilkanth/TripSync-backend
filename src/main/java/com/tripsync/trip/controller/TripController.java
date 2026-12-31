@@ -1,6 +1,7 @@
 package com.tripsync.trip.controller;
 
 import com.tripsync.auth.security.SecurityUtils;
+import com.tripsync.common.response.ApiResponse;
 import com.tripsync.trip.dto.*;
 import com.tripsync.trip.service.TripService;
 import jakarta.validation.Valid;
@@ -50,7 +51,7 @@ public class TripController {
     }
 
     @DeleteMapping("/{tripId}")
-    public ResponseEntity<Void> deleteTrip(@PathVariable Long tripId){
+    public ResponseEntity<ApiResponse> deleteTrip(@PathVariable Long tripId){
         String currentUserEmail = SecurityUtils.getCurrentUserEmail();
 
         tripService.deleteTrip(tripId,currentUserEmail);

@@ -3,6 +3,7 @@ package com.tripsync.settlement.service;
 import com.tripsync.common.exceptions.BusinessException;
 import com.tripsync.common.exceptions.UserNotFoundException;
 import com.tripsync.settlement.dto.SettlementRequest;
+import com.tripsync.settlement.dto.SettlementResponse;
 import com.tripsync.settlement.entity.Settlement;
 import com.tripsync.settlement.repository.SettlementRepository;
 import com.tripsync.trip.entity.Trip;
@@ -28,7 +29,7 @@ public class SettlementServiceImpl implements SettlementService {
 
     @Transactional
     @Override
-    public Settlement createSettlement(Long tripId, Long payerId, SettlementRequest request) {
+    public SettlementResponse createSettlement(Long tripId, Long payerId, SettlementRequest request) {
 
         if(payerId.equals(request.payeeId()))
         {
@@ -69,6 +70,15 @@ public class SettlementServiceImpl implements SettlementService {
                 .settleAt(LocalDateTime.now())
                 .build();
 
-        return settlementRepository.save(settlement);
+        Settlement savedSettlement = settlementRepository.save(settlement);
+        return new SettlementResponse(
+                savedSettlement.getId(),
+                savedSettlement.getTrip(),
+                savedSettlement.getPayer(),
+                savedSettlement.getPayee(),
+                savedSettlement.getAmount(),
+                savedSettlement.getSettleAt(),
+                savedSettlement.getNote()
+        );
     }
 }

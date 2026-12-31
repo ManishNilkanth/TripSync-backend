@@ -1,5 +1,6 @@
 package com.tripsync.trip.service;
 
+import com.tripsync.common.response.ApiResponse;
 import com.tripsync.trip.dto.TripMemberResponse;
 import com.tripsync.trip.dto.UpdateMemberRoleRequest;
 
@@ -11,5 +12,5 @@ public interface TripMemberService {
 
     TripMemberResponse updateTripMemberRole(Long tripId, Long targetUserId, String authenticatedEmail, UpdateMemberRoleRequest request);
 
-    void removeTripMember(Long tripId,Long targetUserId,String authenticatedEmail);
+    ApiResponse removeTripMember(Long tripId, Long targetUserId, String authenticatedEmail);
 }

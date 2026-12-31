@@ -1,8 +1,8 @@
 package com.tripsync.user.controller;
 
 import com.tripsync.auth.security.SecurityUtils;
+import com.tripsync.common.response.ApiResponse;
 import com.tripsync.user.dto.ChangePasswordRequest;
-import com.tripsync.user.dto.RegisterRequest;
 import com.tripsync.user.dto.UserResponse;
 import com.tripsync.user.service.UserService;
 import jakarta.validation.Valid;
@@ -24,11 +24,11 @@ public class UserController {
     }
 
     @PatchMapping("/change-password")
-    public ResponseEntity<Void> changePassword(@Valid @RequestBody ChangePasswordRequest request){
+    public ResponseEntity<ApiResponse> changePassword(@Valid @RequestBody ChangePasswordRequest request){
         String email = SecurityUtils.getCurrentUserEmail();
-        userService.changePassword(email,request);
+        ApiResponse response = userService.changePassword(email,request);
 
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(response);
     }
 
 }

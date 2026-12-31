@@ -1,5 +1,6 @@
 package com.tripsync.user.service;
 
+import com.tripsync.common.response.ApiResponse;
 import com.tripsync.user.dto.ChangePasswordRequest;
 import com.tripsync.user.dto.RegisterRequest;
 import com.tripsync.user.dto.UpdateUserRequest;
@@ -16,15 +17,15 @@ public interface UserService {
 
     UserResponse getUserById(Long id);
 
-    void changePassword(String email, ChangePasswordRequest request);
+    ApiResponse changePassword(String email, ChangePasswordRequest request);
 
-    void resetPassword(Long id,String newPassword);
+    ApiResponse resetPassword(Long id,String newPassword);
 
     UserResponse updateUser(Long id, UpdateUserRequest request);
 
     UserResponse updateUserStatus(Long id, AccountStatus status);
 
-    void deleteUser(Long id);
+    ApiResponse deleteUser(Long id);
 
 
 }

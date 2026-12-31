@@ -2,6 +2,7 @@ package com.tripsync.expense.controller;
 
 import com.tripsync.auth.security.SecurityUtils;
 import com.tripsync.expense.dto.ExpenseRequest;
+import com.tripsync.expense.dto.ExpenseResponse;
 import com.tripsync.expense.dto.MemberBalanceResponse;
 import com.tripsync.expense.service.BalanceService;
 import com.tripsync.expense.service.ExpenseService;
@@ -24,11 +25,11 @@ public class ExpenseController {
     private  final TripMemberRepository tripMemberRepository;
 
     @PostMapping("/expenses")
-    public ResponseEntity<Void> createExpense(@PathVariable Long tripId, @Valid @RequestBody ExpenseRequest request) throws IllegalAccessException {
+    public ResponseEntity<ExpenseResponse> createExpense(@PathVariable Long tripId, @Valid @RequestBody ExpenseRequest request) throws IllegalAccessException {
         Long currentUserId = SecurityUtils.getCurrentUserId();
-        expenseService.createExpense(tripId,currentUserId, request);
+        ExpenseResponse response = expenseService.createExpense(tripId,currentUserId, request);
 
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/balances")

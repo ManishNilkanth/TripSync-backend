@@ -3,6 +3,7 @@ package com.tripsync.user.service.ServiceImpl;
 import com.tripsync.common.exceptions.BusinessException;
 import com.tripsync.common.exceptions.UserExistsWithEmailException;
 import com.tripsync.common.exceptions.UserNotFoundException;
+import com.tripsync.common.response.ApiResponse;
 import com.tripsync.user.dto.ChangePasswordRequest;
 import com.tripsync.user.dto.RegisterRequest;
 import com.tripsync.user.dto.UpdateUserRequest;
@@ -18,6 +19,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -66,7 +69,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public void changePassword(String email, ChangePasswordRequest request){
+    public ApiResponse changePassword(String email, ChangePasswordRequest request){
         User user = userRepository.findByEmail(email)
                 .orElseThrow(()->
                         new UserNotFoundException("User not found with user email : " + email)
@@ -87,11 +90,17 @@ public class UserServiceImpl implements UserService {
 
         user.setPassword(passwordEncoder.encode(request.newPassword()));
         userRepository.save(user);
+        return ApiResponse.builder()
+                .success(true)
+                .timestamp(Instant.now().toString())
+                .status(HttpStatus.OK.name())
+                .statusCode(HttpStatus.OK.value())
+                .build();
     }
 
     @Override
     @Transactional
-    public void resetPassword(Long id,String newPassword){
+    public ApiResponse resetPassword(Long id,String newPassword){
 
         User user = userRepository.findById(id)
                 .orElseThrow(()->
@@ -108,6 +117,12 @@ public class UserServiceImpl implements UserService {
 
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
+        return ApiResponse.builder()
+                .success(true)
+                .timestamp(Instant.now().toString())
+                .status(HttpStatus.OK.name())
+                .statusCode(HttpStatus.OK.value())
+                .build();
     }
 
     @Override
@@ -150,7 +165,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public void deleteUser(Long id){
+    public ApiResponse deleteUser(Long id){
         User user = userRepository.findById(id)
                 .orElseThrow(()->
                         new UserNotFoundException("User not found with user id : " + id)
@@ -160,6 +175,12 @@ public class UserServiceImpl implements UserService {
             throw new BusinessException("Admin accounts cannot be deleted through this endpoint", HttpStatus.FORBIDDEN);
         }
         userRepository.delete(user);
+        return ApiResponse.builder()
+                .success(true)
+                .timestamp(Instant.now().toString())
+                .status(HttpStatus.OK.name())
+                .statusCode(HttpStatus.OK.value())
+                .build();
     }
 
     private UserResponse toUserResponse(User user){

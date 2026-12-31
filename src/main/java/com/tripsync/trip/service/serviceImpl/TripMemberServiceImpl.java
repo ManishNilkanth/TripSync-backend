@@ -2,6 +2,7 @@ package com.tripsync.trip.service.serviceImpl;
 
 import com.tripsync.common.exceptions.BusinessException;
 import com.tripsync.common.exceptions.UserNotFoundException;
+import com.tripsync.common.response.ApiResponse;
 import com.tripsync.trip.dto.TripMemberResponse;
 import com.tripsync.trip.dto.TripResponse;
 import com.tripsync.trip.dto.UpdateMemberRoleRequest;
@@ -18,6 +19,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -71,7 +73,7 @@ public class TripMemberServiceImpl implements TripMemberService {
     }
 
     @Override
-    public void removeTripMember(Long tripId,Long targetUserId,String authenticatedEmail){
+    public ApiResponse removeTripMember(Long tripId, Long targetUserId, String authenticatedEmail){
 
         User actor = getUserByEmail(authenticatedEmail);
 
@@ -87,6 +89,13 @@ public class TripMemberServiceImpl implements TripMemberService {
         }
 
         tripMemberRepository.delete(target);
+
+        return ApiResponse.builder()
+                .success(true)
+                .timestamp(Instant.now().toString())
+                .status(HttpStatus.OK.name())
+                .statusCode(HttpStatus.OK.value())
+                .build();
     }
 
 

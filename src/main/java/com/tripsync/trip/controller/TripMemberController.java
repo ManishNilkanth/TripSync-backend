@@ -1,6 +1,7 @@
 package com.tripsync.trip.controller;
 
 import com.tripsync.auth.security.SecurityUtils;
+import com.tripsync.common.response.ApiResponse;
 import com.tripsync.trip.dto.TripMemberResponse;
 import com.tripsync.trip.dto.UpdateMemberRoleRequest;
 import com.tripsync.trip.service.TripMemberService;
@@ -36,7 +37,7 @@ public class TripMemberController {
     }
 
     @DeleteMapping("/{tripId}/members/{userId}")
-    public ResponseEntity<Void> removeMember(@PathVariable Long tripId,@PathVariable Long userId){
+    public ResponseEntity<ApiResponse> removeMember(@PathVariable Long tripId, @PathVariable Long userId){
         String currentUserEmail = SecurityUtils.getCurrentUserEmail();
 
         tripMemberService.removeTripMember(tripId, userId, currentUserEmail);

@@ -1,5 +1,6 @@
 package com.tripsync.user.controller;
 
+import com.tripsync.common.response.ApiResponse;
 import com.tripsync.user.dto.AdminResetPasswordRequest;
 import com.tripsync.user.dto.UpdateUserRequest;
 import com.tripsync.user.dto.UpdateUserStatusRequest;
@@ -47,16 +48,16 @@ public class AdminUserController {
     }
     @PatchMapping("/{id}/reset-password")
     @PreAuthorize("hasAuthority('admin:update')")
-    public ResponseEntity<Void> resetPassword(@PathVariable Long id,
-                                              @Valid @RequestBody AdminResetPasswordRequest request){
-        userService.resetPassword(id,request.newPassword());
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<ApiResponse> resetPassword(@PathVariable Long id,
+                                                     @Valid @RequestBody AdminResetPasswordRequest request){
+        ApiResponse response = userService.resetPassword(id,request.newPassword());
+        return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAuthority('admin:delete')")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id){
-        userService.deleteUser(id);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<ApiResponse> deleteUser(@PathVariable Long id){
+        ApiResponse response = userService.deleteUser(id);
+        return ResponseEntity.ok(response);
     }
 }
