@@ -1,4 +1,4 @@
-package com.tripsync.exceptions;
+package com.tripsync.common.exceptions;
 
 public class UserNotFoundException extends RuntimeException{
 

@@ -1,6 +1,7 @@
 package com.tripsync.config;
 
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tripsync.auth.security.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -33,6 +34,12 @@ public class ApplicationConfiguration {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public ObjectMapper objectMapper()
+    {
+        return  new ObjectMapper();
     }
 
 }

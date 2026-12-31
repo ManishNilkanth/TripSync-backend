@@ -1,4 +1,4 @@
-package com.tripsync.exceptions;
+package com.tripsync.common.exceptions;
 
 import lombok.Data;
 

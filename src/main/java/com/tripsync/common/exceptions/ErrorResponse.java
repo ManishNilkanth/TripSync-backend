@@ -1,4 +1,4 @@
-package com.tripsync.exceptions;
+package com.tripsync.common.exceptions;
 
 import lombok.*;
 import java.time.Instant;
@@ -11,7 +11,7 @@ import java.time.Instant;
 public class ErrorResponse {
 
     private Boolean success;
-    private Instant timestamp;
+    private String timestamp;
     private int status;
     private String error;
     private String message;

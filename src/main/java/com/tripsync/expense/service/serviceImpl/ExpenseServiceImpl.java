@@ -1,7 +1,7 @@
 package com.tripsync.expense.service.serviceImpl;
 
-import com.tripsync.exceptions.BusinessException;
-import com.tripsync.exceptions.UserNotFoundException;
+import com.tripsync.common.exceptions.BusinessException;
+import com.tripsync.common.exceptions.UserNotFoundException;
 import com.tripsync.expense.dto.ExpenseRequest;
 import com.tripsync.expense.dto.ExpenseSplitRequest;
 import com.tripsync.expense.entity.Expense;

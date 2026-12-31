@@ -5,9 +5,7 @@ import com.tripsync.expense.dto.ExpenseRequest;
 import com.tripsync.expense.dto.MemberBalanceResponse;
 import com.tripsync.expense.service.BalanceService;
 import com.tripsync.expense.service.ExpenseService;
-import com.tripsync.settlement.service.SettlementService;
 import com.tripsync.trip.repository.TripMemberRepository;
-import com.tripsync.user.repository.UserRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,9 +20,7 @@ import java.util.List;
 public class ExpenseController {
 
     private final ExpenseService expenseService;
-    private final SettlementService settlementService;
     private final BalanceService balanceService;
-    private final UserRepository userRepository;
     private  final TripMemberRepository tripMemberRepository;
 
     @PostMapping("/expenses")

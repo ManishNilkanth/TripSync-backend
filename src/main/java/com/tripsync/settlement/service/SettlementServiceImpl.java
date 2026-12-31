@@ -1,7 +1,7 @@
 package com.tripsync.settlement.service;
 
-import com.tripsync.exceptions.BusinessException;
-import com.tripsync.exceptions.UserNotFoundException;
+import com.tripsync.common.exceptions.BusinessException;
+import com.tripsync.common.exceptions.UserNotFoundException;
 import com.tripsync.settlement.dto.SettlementRequest;
 import com.tripsync.settlement.entity.Settlement;
 import com.tripsync.settlement.repository.SettlementRepository;

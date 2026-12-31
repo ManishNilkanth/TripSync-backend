@@ -1,4 +1,4 @@
-package com.tripsync.exceptions;
+package com.tripsync.common.exceptions;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(
                 ErrorResponse.builder()
                         .success(false)
-                        .timestamp(Instant.now())
+                        .timestamp(Instant.now().toString())
                         .status(status.value())
                         .error(status.name())
                         .message(exception.getMessage())
@@ -42,7 +42,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
                 ErrorResponse.builder()
                         .success(false)
-                        .timestamp(Instant.now())
+                        .timestamp(Instant.now().toString())
                         .status(HttpStatus.NOT_FOUND.value())
                         .error(HttpStatus.NOT_FOUND.name())
                         .message(ex.getMessage())
@@ -57,7 +57,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
                 ErrorResponse.builder()
                         .success(false)
-                        .timestamp(Instant.now())
+                        .timestamp(Instant.now().toString())
                         .status(HttpStatus.CONFLICT.value())
                         .error(HttpStatus.CONFLICT.name())
                         .message(ex.getMessage())
@@ -73,26 +73,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
                 ErrorResponse.builder()
                         .success(false)
-                        .timestamp(Instant.now())
+                        .timestamp(Instant.now().toString())
                         .status(HttpStatus.UNAUTHORIZED.value())
                         .error(HttpStatus.UNAUTHORIZED.name())
                         .message("Invalid email or password")
-                        .path(request.getRequestURI())
-                        .build()
-        );
-    }
-
-    @ExceptionHandler(InvalidLoginCredentialsException.class)
-    public ResponseEntity<ErrorResponse> InvalidLoginCredentialsExceptionHandler(InvalidLoginCredentialsException ex, HttpServletRequest request)
-    {
-        log.warn("Business Exception: {}",ex.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
-                ErrorResponse.builder()
-                        .success(false)
-                        .timestamp(Instant.now())
-                        .status(HttpStatus.BAD_REQUEST.value())
-                        .error(HttpStatus.BAD_REQUEST.name())
-                        .message(ex.getMessage())
                         .path(request.getRequestURI())
                         .build()
         );
@@ -128,7 +112,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
                 ErrorResponse.builder()
                         .success(false)
-                        .timestamp(Instant.now())
+                        .timestamp(Instant.now().toString())
                         .status(HttpStatus.INTERNAL_SERVER_ERROR.value())
                         .error(HttpStatus.INTERNAL_SERVER_ERROR.name())
                         .message("internal server error occurred")

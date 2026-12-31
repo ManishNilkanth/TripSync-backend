@@ -1,8 +1,8 @@
 package com.tripsync.user.service.ServiceImpl;
 
-import com.tripsync.exceptions.BusinessException;
-import com.tripsync.exceptions.UserExistsWithEmailException;
-import com.tripsync.exceptions.UserNotFoundException;
+import com.tripsync.common.exceptions.BusinessException;
+import com.tripsync.common.exceptions.UserExistsWithEmailException;
+import com.tripsync.common.exceptions.UserNotFoundException;
 import com.tripsync.user.dto.ChangePasswordRequest;
 import com.tripsync.user.dto.RegisterRequest;
 import com.tripsync.user.dto.UpdateUserRequest;
@@ -141,7 +141,7 @@ public class UserServiceImpl implements UserService {
                 );
 
         if (user.getRole()==Role.ADMIN){
-            throw new BusinessException("Admin account status cannot be changed here", HttpStatus.NOT_FOUND);
+            throw new BusinessException("Admin account status cannot be changed here", HttpStatus.FORBIDDEN);
         }
         user.setStatus(status);
         User savedUser = userRepository.save(user);

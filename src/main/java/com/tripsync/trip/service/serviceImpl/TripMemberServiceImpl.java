@@ -1,7 +1,7 @@
 package com.tripsync.trip.service.serviceImpl;
 
-import com.tripsync.exceptions.BusinessException;
-import com.tripsync.exceptions.UserNotFoundException;
+import com.tripsync.common.exceptions.BusinessException;
+import com.tripsync.common.exceptions.UserNotFoundException;
 import com.tripsync.trip.dto.TripMemberResponse;
 import com.tripsync.trip.dto.TripResponse;
 import com.tripsync.trip.dto.UpdateMemberRoleRequest;
