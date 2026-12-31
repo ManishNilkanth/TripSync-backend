@@ -14,33 +14,33 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/trips")
+@RequestMapping("/api/v1/trips/{tripId}/members")
 public class TripMemberController {
 
     private final TripMemberService tripMemberService;
 
-    @GetMapping("/{tripId}/members")
+    @GetMapping
     public ResponseEntity<List<TripMemberResponse>> getMembers(@PathVariable Long tripId){
         String currentUserEmail = SecurityUtils.getCurrentUserEmail();
 
         return ResponseEntity.ok(tripMemberService.getTripMembers(tripId, currentUserEmail));
     }
 
-    @PatchMapping("/{tripId}/members/{userId}/role")
+    @PatchMapping("/{memberId}/role")
     public ResponseEntity<TripMemberResponse> updateMemberRole(@PathVariable Long tripId,
-                                                               @PathVariable Long userId,
+                                                               @PathVariable Long memberId,
                                                                @Valid @RequestBody UpdateMemberRoleRequest request
     ){
         String currentUserEmail = SecurityUtils.getCurrentUserEmail();
 
-        return ResponseEntity.ok(tripMemberService.updateTripMemberRole(tripId,userId,currentUserEmail,request));
+        return ResponseEntity.ok(tripMemberService.updateTripMemberRole(tripId,memberId,currentUserEmail,request));
     }
 
-    @DeleteMapping("/{tripId}/members/{userId}")
-    public ResponseEntity<ApiResponse> removeMember(@PathVariable Long tripId, @PathVariable Long userId){
+    @DeleteMapping("/{memberId}")
+    public ResponseEntity<ApiResponse> removeMember(@PathVariable Long tripId, @PathVariable Long memberId){
         String currentUserEmail = SecurityUtils.getCurrentUserEmail();
 
-        tripMemberService.removeTripMember(tripId, userId, currentUserEmail);
+        tripMemberService.removeTripMember(tripId, memberId, currentUserEmail);
         return ResponseEntity.noContent().build();
     }
 }

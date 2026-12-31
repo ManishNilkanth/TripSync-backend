@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/settlement")
+@RequestMapping("/api/v1/trips/{tripId}")
 public class SettlementController {
 
     private final SettlementService settlementService;

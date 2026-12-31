@@ -85,8 +85,8 @@ CREATE TABLE activities (
                             description VARCHAR(1000),
                             location VARCHAR(250),
 
-                            start_date DATE,
-                            end_date DATE,
+                            start_time TIME,
+                            end_time TIME,
 
                             estimated_cost DECIMAL(12, 2),
 

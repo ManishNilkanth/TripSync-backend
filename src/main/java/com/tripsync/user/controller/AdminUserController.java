@@ -26,38 +26,38 @@ public class AdminUserController {
         return ResponseEntity.ok(userService.getAllUsers());
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{userId}")
     @PreAuthorize("hasAuthority('admin:read')")
-    public ResponseEntity<UserResponse> getUserById(@PathVariable Long id){
-        return ResponseEntity.ok(userService.getUserById(id));
+    public ResponseEntity<UserResponse> getUserById(@PathVariable Long userId){
+        return ResponseEntity.ok(userService.getUserById(userId));
     }
 
-    @PatchMapping("/{id}")
+    @PatchMapping("/{userId}")
     @PreAuthorize("hasAuthority('admin:update')")
-    public ResponseEntity<UserResponse> updateUser(@PathVariable Long id,
+    public ResponseEntity<UserResponse> updateUser(@PathVariable Long userId,
                                                    @Valid @RequestBody UpdateUserRequest request){
-        return ResponseEntity.ok(userService.updateUser(id,request));
+        return ResponseEntity.ok(userService.updateUser(userId,request));
     }
 
-    @PatchMapping("/{id}/status")
+    @PatchMapping("/{userId}/status")
     @PreAuthorize("hasAuthority('admin:update')")
-    public ResponseEntity<UserResponse> updateUserStatus(@PathVariable Long id,
+    public ResponseEntity<UserResponse> updateUserStatus(@PathVariable Long userId,
                                                          @Valid @RequestBody UpdateUserStatusRequest request){
-        return ResponseEntity.ok(userService.updateUserStatus(id,request.status()));
+        return ResponseEntity.ok(userService.updateUserStatus(userId,request.status()));
 
     }
-    @PatchMapping("/{id}/reset-password")
+    @PatchMapping("/{userId}/reset-password")
     @PreAuthorize("hasAuthority('admin:update')")
-    public ResponseEntity<ApiResponse> resetPassword(@PathVariable Long id,
+    public ResponseEntity<ApiResponse> resetPassword(@PathVariable Long userId,
                                                      @Valid @RequestBody AdminResetPasswordRequest request){
-        ApiResponse response = userService.resetPassword(id,request.newPassword());
+        ApiResponse response = userService.resetPassword(userId,request.newPassword());
         return ResponseEntity.ok(response);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{userId}")
     @PreAuthorize("hasAuthority('admin:delete')")
-    public ResponseEntity<ApiResponse> deleteUser(@PathVariable Long id){
-        ApiResponse response = userService.deleteUser(id);
+    public ResponseEntity<ApiResponse> deleteUser(@PathVariable Long userId){
+        ApiResponse response = userService.deleteUser(userId);
         return ResponseEntity.ok(response);
     }
 }

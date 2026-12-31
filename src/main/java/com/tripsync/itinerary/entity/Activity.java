@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Getter
 @Setter
@@ -41,11 +42,11 @@ public class Activity {
     @Column(length = 250)
     private String location;
 
-    @Column(name = "start_date")
-    private LocalDate startDate;
+    @Column(name = "start_time")
+    private LocalTime startTime;
 
-    @Column(name = "end_date")
-    private LocalDate endDate;
+    @Column(name = "end_time")
+    private LocalTime endTime;
 
     @Column(precision = 12, scale = 2)
     private BigDecimal estimatedCost;

@@ -7,6 +7,7 @@ import com.tripsync.trip.dto.*;
 import com.tripsync.trip.entity.Trip;
 import com.tripsync.trip.entity.TripMember;
 import com.tripsync.trip.entity.TripMemberRole;
+import com.tripsync.trip.entity.TripStatus;
 import com.tripsync.trip.repository.TripMemberRepository;
 import com.tripsync.trip.repository.TripRepository;
 import com.tripsync.trip.service.TripService;
@@ -46,6 +47,7 @@ public class TripServiceImpl implements TripService {
                 .startDate(request.startDate())
                 .endDate(request.endDate())
                 .owner(owner)
+                .status(TripStatus.PLANNED)
                 .build();
         Trip savedTrip = tripRepository.save(trip);
 
